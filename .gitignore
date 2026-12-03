@@ -1,0 +1,32 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+captures/
+.cxx/
+*.iml
+.idea/
+
+# Generated from web/ on every build — never commit
+android/app/src/main/assets/
+
+# Signing material
+key.properties
+*.jks
+*.keystore
+
+# Build output
+dist/
+*.apk
+*.aab
+
+# Tooling
+node_modules/
+.npm/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.trashed-*

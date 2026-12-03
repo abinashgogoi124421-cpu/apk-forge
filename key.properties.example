@@ -1,0 +1,8 @@
+# Copy this file to android/key.properties for local signed builds.
+# For CI, use the four repository secrets described in README.md instead.
+#
+# storeFile is an absolute path, or relative to the android/ folder.
+storeFile=/absolute/path/to/release.jks
+storePassword=changeme
+keyAlias=release
+keyPassword=changeme

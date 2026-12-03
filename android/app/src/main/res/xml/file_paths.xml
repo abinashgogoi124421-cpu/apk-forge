@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ready for when you want to share files out of the app (e.g. exports).
+  Uncomment the <provider> block in AndroidManifest.xml and add the
+  androidx.core dependency to use it.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="cache" path="." />
+    <files-path name="files" path="." />
+    <external-files-path name="external_files" path="." />
+</paths>
