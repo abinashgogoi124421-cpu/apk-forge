@@ -1,4 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MyApp</string>
+    <string name="app_name">QuizForge</string>
+
+    <!-- Home -->
+    <string name="stats_line">%1$d decks · %2$d questions · %3$d quizzes</string>
+    <string name="main_empty_title">No decks yet</string>
+    <string name="main_empty_body">Create a deck, add questions, then quiz yourself or export a question paper.</string>
+    <string name="new_deck">New deck</string>
+    <string name="rename_deck">Rename deck</string>
+    <string name="delete_deck">Delete deck</string>
+    <string name="delete_deck_confirm">Delete “%1$s” and all its questions? This cannot be undone.</string>
+    <string name="delete_deck_confirm_body">All questions in this deck will be deleted. This cannot be undone.</string>
+    <string name="delete_question">Delete question</string>
+    <string name="deck_name">Deck name</string>
+    <string name="more">More</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="create">Create</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="saved">Saved</string>
+    <string name="edit">Edit</string>
+    <string name="backup_title">Back up</string>
+    <string name="restore_title">Restore backup</string>
+    <string name="error_name_empty">Name cannot be empty</string>
+
+    <!-- Deck -->
+    <string name="add_question">Add question</string>
+    <string name="deck_quiz">Start quiz</string>
+    <string name="deck_flashcards">Flashcards</string>
+    <string name="deck_empty_title">No questions yet</string>
+    <string name="deck_empty_body">Tap + to add your first question.</string>
+
+    <!-- Question types -->
+    <string name="type_mcq">Multiple choice</string>
+    <string name="type_true_false">True / false</string>
+    <string name="type_short">Short answer</string>
+    <string name="type_label">Answer type</string>
+    <string name="question_new">New question</string>
+    <string name="question_edit">Edit question</string>
+    <string name="question_label">Question</string>
+    <string name="question_hint">Type the question in any language</string>
+    <string name="option_a">Option A</string>
+    <string name="option_b">Option B</string>
+    <string name="option_c">Option C</string>
+    <string name="option_d">Option D</string>
+    <string name="correct_option">Correct answer</string>
+    <string name="answer_label">Answer</string>
+    <string name="answer_hint">Separate accepted spellings with |</string>
+    <string name="explanation_label">Explanation (optional)</string>
+    <string name="explanation_hint">Shown after the question is answered</string>
+    <string name="error_question_empty">Enter the question</string>
+    <string name="error_options">Fill in at least two options</string>
+    <string name="error_correct_option">Pick a correct option that has text</string>
+    <string name="error_answer">Enter the expected answer</string>
+
+    <!-- Quiz -->
+    <string name="quiz_progress">%1$d / %2$d</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_see_results">See results</string>
+    <string name="quiz_check">Check</string>
+    <string name="quiz_correct">Correct</string>
+    <string name="quiz_wrong">Not quite</string>
+    <string name="quiz_correct_answer_is">Correct answer: %1$s</string>
+    <string name="quiz_empty">This deck has no questions yet</string>
+    <string name="quiz_quit_title">Quit quiz?</string>
+    <string name="quiz_quit_body">Your progress in this attempt will not be saved.</string>
+    <string name="stay">Keep going</string>
+    <string name="quit">Quit</string>
+    <string name="true_label">True</string>
+    <string name="false_label">False</string>
+
+    <!-- Result -->
+    <string name="result_title">Result</string>
+    <string name="result_score">%1$d / %2$d</string>
+    <string name="result_percent">%1$d%%</string>
+    <string name="result_your_answer">Your answer: %1$s</string>
+    <string name="result_correct_answer">Correct: %1$s</string>
+    <string name="result_retry">Try again</string>
+    <string name="result_done">Done</string>
+
+    <!-- Flashcards -->
+    <string name="flashcards">Flashcards</string>
+    <string name="flashcard_empty">Add questions first</string>
+    <string name="flashcard_tap">Tap the card to reveal the answer</string>
+    <string name="flashcard_back_hint">Tap to go back to the question</string>
+    <string name="flashcard_done_title">Session complete</string>
+    <string name="flashcard_done_body">You marked %1$d of %2$d as known.</string>
+    <string name="flashcard_restart">Restart</string>
+    <string name="flashcard_again">Again</string>
+    <string name="flashcard_got_it">Got it</string>
+
+    <!-- PDF export -->
+    <string name="export_title">Question paper</string>
+    <string name="export_paper_title">Paper title</string>
+    <string name="export_answer_key">Include an answer key page</string>
+    <string name="export_shuffle">Shuffle question order</string>
+    <string name="export_generate">Create PDF</string>
+    <string name="export_ready">Saved %1$s</string>
+    <string name="export_share_title">Share question paper</string>
+    <string name="export_failed">Could not create the PDF</string>
+    <string name="export_note">A4 paper, each question in its own block, answer key on a separate page.</string>
+
+    <!-- PDF document -->
+    <string name="pdf_meta">%1$d questions · %2$s</string>
+    <string name="pdf_answer_key">Answer key</string>
+    <string name="pdf_page_of">Page %1$d of %2$d</string>
+
+    <!-- Backup / about -->
+    <string name="backup_share_title">QuizForge backup</string>
+    <string name="restore_done">Imported %1$d decks and %2$d questions</string>
+    <string name="restore_error">Could not read that backup file</string>
+    <string name="about_title">About QuizForge</string>
+    <string name="about_body">Version %1$s\n\nAn offline question bank, flashcard trainer and quiz maker. Everything stays on this device: no account, no network, no ads.\n\nType questions in any language — storage, the interface and the generated PDF all handle Unicode, right-to-left scripts and non-Latin numerals.</string>
+
+    <plurals name="question_count">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
 </resources>

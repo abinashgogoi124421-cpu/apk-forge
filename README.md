@@ -1,20 +1,34 @@
-# APK Forge
+# QuizForge
 
-Turn a static website into an installable Android APK — built automatically by GitHub Actions, downloadable straight from the Releases page.
+A fully offline Android app for building a question bank, drilling it as flashcards, quizzing yourself, and printing the whole thing as a question paper PDF.
 
-- `web/` — your site. Drop in `index.html`, CSS, JS, images. This is the only folder you normally touch.
-- `android/` — a minimal Gradle project with one `WebView` activity that loads `web/index.html` from the APK's assets.
-- `.github/workflows/build.yml` — builds the APK on every push and attaches it to a release when you push a `v*` tag.
+Native Kotlin + XML. No webview, no account, no network permission, no third-party services. Your data lives in a local Room/SQLite database.
 
-No Android Studio or Android SDK needed for the CI route; GitHub's runners have everything.
+## What it does
 
----
+| Screen | Capability |
+|---|---|
+| **Decks** | Create, rename, delete. Shows question counts and quiz totals. |
+| **Question bank** | Add / edit / delete questions per deck. Three types: multiple choice (up to 4 options), true/false, short answer. Optional explanation. |
+| **Quiz** | Randomised order, instant right/wrong feedback, explanations, running score, quit confirmation. |
+| **Results** | Score, percentage, full review of every answer, retry. |
+| **Flashcards** | Shuffle, tap to flip, "Again" / "Got it" tracking, end-of-session summary. |
+| **PDF** | A4 question paper with configurable title, optional shuffle, optional answer-key page, page numbers. Share sheet → Drive, WhatsApp, printer. |
+| **Backup** | Export every deck to JSON, restore from a JSON file. |
 
-## 1. Build it
+## Any language
 
-### Automatically (GitHub Actions)
+- All text is stored as UTF-8 and passed through the platform text engine, so Devanagari, Bengali, Arabic, Chinese, Cyrillic, emoji — anything — is stored, displayed and rendered identically.
+- PDFs use `StaticLayout`, not canvas `drawText`, so complex scripts are shaped and wrapped correctly (the Hindi sample deck proves it).
+- Layouts use `start`/`end` instead of `left`/`right` and the manifest sets `supportsRtl="true"`, so right-to-left languages mirror correctly.
+- Short answers accept alternatives: store `Au|gold` and either spelling is marked correct.
+- The shipped interface is English. To translate it, copy `app/src/main/res/values/strings.xml` to `values-<code>/strings.xml` (e.g. `values-hi`, `values-as`) and translate the values — Android then picks it up automatically, including the per-app language picker on Android 13+.
 
-Push to `main`, then open the **Actions** tab → the newest **Build APK** run → download the `apk-*` artifact. Or install the [GitHub CLI](https://cli.github.com) and run:
+## Build
+
+### GitHub Actions (no local setup)
+
+Every push to `main` builds a debug APK:
 
 ```bash
 gh run list --limit 1
@@ -22,127 +36,64 @@ gh run watch
 gh run download --name "apk-<version>-<run number>"
 ```
 
-Every build is a **debug APK** and installs with zero setup.
-
-### Locally (optional)
-
-```bash
-cd android
-./gradlew assembleDebug
-# -> app/build/outputs/apk/debug/app-debug.apk
-```
-
-Requires JDK 17 and the Android SDK (`ANDROID_HOME`). Gradle downloads itself through the wrapper.
-
----
-
-## 2. Install on the phone
-
-1. Copy the `.apk` to the phone (or download it from the release page directly on the phone).
-2. Tap it. Android will ask to allow installs from that app — accept.
-3. If it says **"App not installed"**, an older build signed with a different key is already installed. Uninstall it first, or set up proper signing (below) so upgrades keep working.
-
----
-
-## 3. Make it yours
-
-**App name** — `android/app/src/main/res/values/strings.xml` (`app_name`).
-
-**Package id** — appears in three places; keep them identical:
-
-| File | Line |
-|---|---|
-| `android/app/build.gradle.kts` | `namespace` and `applicationId` |
-| `android/app/src/main/java/<package path>/MainActivity.java` | `package ...;` |
-| folder path | `android/app/src/main/java/<package path>/` |
-
-Pick something reverse-domain shaped, e.g. `com.yourname.yourapp`. Package segments may contain letters, digits and underscores, but **not hyphens**.
-
-**Colours / icon** — `values/colors.xml`, `drawable/ic_launcher_*.xml`. The icon is pure vector, so there are no PNGs to hunt down.
-
-**Start page** — `MainActivity.START_URL`. Defaults to `file:///android_asset/index.html`, i.e. the bundled site. Point it at an `https://` URL if you'd rather wrap a live site.
-
----
-
-## 4. Signed releases (recommended)
-
-Debug APKs are signed with a throwaway key that changes on every CI run. That means each new build is a *different app* to Android and can't upgrade the previous one. Fix it once with your own key.
-
-```bash
-keytool -genkeypair -v \
-  -keystore release.jks -alias release \
-  -keyalg RSA -keysize 2048 -validity 10000
-```
-
-Then add four repository secrets (**Settings → Secrets and variables → Actions**):
-
-| Secret | Value |
-|---|---|
-| `KEYSTORE_BASE64` | `base64 -w0 release.jks` (on Termux: `base64 -w0 release.jks`) |
-| `KEYSTORE_PASSWORD` | the keystore password |
-| `KEY_ALIAS` | `release` |
-| `KEY_PASSWORD` | the key password |
-
-Back up `release.jks` somewhere safe. If you lose it, you can never update an app that was published with it.
-
-Once the secrets exist, the workflow also builds a signed release APK and ships both. Locally, copy `key.properties.example` to `android/key.properties` and fill it in.
-
----
-
-## 5. Versioning
-
-| Trigger | versionName | versionCode |
-|---|---|---|
-| Push to `main` | `1.0.<run number>` | run number |
-| Tag `v2.1.0` | `2.1.0` | run number |
-
-Tag a release:
+Tag a release to get a GitHub Release with the APK attached:
 
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-That triggers a run which uploads the APK to a GitHub Release automatically.
+### Locally
 
----
-
-## 6. How the WebView behaves
-
-- JavaScript, DOM storage and `file://` access are enabled, so single-page apps work offline.
-- Links to other sites open in the phone's real browser; in-app navigation stays in the app.
-- Hardware back button walks the web history first.
-- HTTP (cleartext) traffic is blocked. Add a network security config if you need it.
-- No AndroidX dependency, so the app stays small and the build stays fast.
-
-### Limitations of a WebView wrapper
-
-- Service workers do **not** work from `file://` assets, so a PWA that relies on one won't be offline-capable — bundle the assets instead.
-- No native APIs (camera, Bluetooth, filesystem) unless you add Java code or switch to Capacitor.
-- The app is not Play-Store ready as-is: you'd need a `.aab` and Play's signing setup.
-
----
-
-## 7. Repo layout
-
-```
-.github/workflows/build.yml   CI: build + upload + release
-web/                          the site that gets bundled
-android/
-  settings.gradle.kts
-  build.gradle.kts
-  gradle.properties
-  gradlew, gradlew.bat, gradle/wrapper/
-  app/build.gradle.kts        version, package, signing, asset copy
-  app/src/main/
-    AndroidManifest.xml
-    java/.../MainActivity.java
-    res/                      strings, colours, theme, icons
-key.properties.example        template for local signing
+```bash
+cd android
+./gradlew assembleDebug      # android/app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease    # needs signing, see below
 ```
 
-`web/` is copied into `android/app/src/main/assets/` on every build (and stale files are removed), so never edit the assets folder directly.
+Requires JDK 17 and the Android SDK.
 
----
+## Signed releases
 
-MIT licensed. See `LICENSE`.
+Debug APKs are signed with a throwaway key, so a new build cannot upgrade an old install ("App not installed"). Sign properly once:
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias release \
+  -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Add these repository secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | Value |
+|---|---|
+| `KEYSTORE_BASE64` | `base64 -w0 release.jks` |
+| `KEYSTORE_PASSWORD` | keystore password |
+| `KEY_ALIAS` | `release` |
+| `KEY_PASSWORD` | key password |
+
+Keep `release.jks` backed up; losing it permanently breaks updates.
+
+## Project layout
+
+```
+app/src/main/java/com/abinashgogoi/quizforge/
+  data/      Room entities, DAOs, database, first-run samples
+  ui/        Activities + list adapters
+  util/      PdfExporter, JSON Backup, file Sharing
+app/src/main/res/
+  layout/    one XML per screen
+  values/    strings, colours, Material 3 theme
+  menu/, drawable/, xml/
+.github/workflows/build.yml
+```
+
+Data model: `Deck → Question → Attempt → AttemptAnswer`. Deleting a deck cascades to its questions and attempts.
+
+## Notes
+
+- `minSdk 24` (Android 7), `targetSdk 35`.
+- No minification, so stack traces stay readable.
+- The database has a destructive-migration fallback; bump the schema version and add a real migration before shipping changes that must keep user data.
+- Sample content is seeded only when the database is empty, so deleting it is permanent.
+
+MIT licensed.

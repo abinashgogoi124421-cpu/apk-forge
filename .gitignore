@@ -7,9 +7,6 @@ captures/
 *.iml
 .idea/
 
-# Generated from web/ on every build — never commit
-android/app/src/main/assets/
-
 # Signing material
 key.properties
 *.jks

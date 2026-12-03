@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#0B1220</color>
+    <color name="primary">#1F6FEB</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#DCE8FF</color>
+    <color name="on_primary_container">#001A41</color>
+    <color name="secondary">#4F5B71</color>
+
+    <color name="background">#F6F8FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#10151F</color>
+    <color name="surface_variant">#E8EDF6</color>
+    <color name="on_surface_variant">#5B6577</color>
+    <color name="divider">#DCE1EA</color>
+
+    <color name="grade_good">#2E7D32</color>
+    <color name="grade_bad">#C62828</color>
+    <color name="grade_mid">#EF6C00</color>
+    <color name="grade_neutral">#5B6577</color>
+
     <color name="ic_launcher_background">#1F6FEB</color>
 </resources>

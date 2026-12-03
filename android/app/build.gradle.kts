@@ -2,11 +2,12 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp")
 }
 
 // Signing values come from android/key.properties (local builds) or from
-// environment variables (CI). No key.properties = no release signing config,
-// and the release build falls back to unsigned.
+// environment variables (CI). No key.properties = no release signing config.
 val keyProps = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -20,11 +21,11 @@ val versionCodeArg = (project.findProperty("versionCode") as String?)?.toIntOrNu
 val versionNameArg = project.findProperty("versionName") as String? ?: "1.0.0"
 
 android {
-    namespace = "io.github.abinashgogoi124421cpu.myapp"
+    namespace = "com.abinashgogoi.quizforge"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.abinashgogoi124421cpu.myapp"
+        applicationId = "com.abinashgogoi.quizforge"
         minSdk = 24
         targetSdk = 35
         versionCode = versionCodeArg
@@ -54,14 +55,21 @@ android {
             )
         }
         debug {
-            applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
+    }
+
+    buildFeatures {
+        viewBinding = true
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     lint {
@@ -70,13 +78,18 @@ android {
     }
 }
 
-// Copies web/ into the APK's assets. Runs before every build, and removes
-// stale files so deleted pages do not linger inside the APK.
-val copyWebAssets = tasks.register<Sync>("copyWebAssets") {
-    from(rootProject.file("../web"))
-    into(layout.projectDirectory.dir("src/main/assets"))
-}
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.activity:activity-ktx:1.9.3")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
-tasks.named("preBuild") {
-    dependsOn(copyWebAssets)
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }
