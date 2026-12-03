@@ -179,12 +179,7 @@ class QuestionAdapter(
     private val onClick: (Question) -> Unit,
     private val onEdit: (Question) -> Unit,
     private val onDelete: (Question) -> Unit
-) : ListAdapter<Question, QuestionAdapter.Holder>(Diff) {
-
-    object Diff : DiffUtil.ItemCallback<Question>() {
-        override fun areItemsTheSame(a: Question, b: Question) = a.id == b.id
-        override fun areContentsTheSame(a: Question, b: Question) = a == b
-    }
+) : ListAdapter<Question, QuestionAdapter.Holder>(QuestionDiff) {
 
     inner class Holder(val binding: ItemQuestionBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -228,4 +223,9 @@ class QuestionAdapter(
             }.show()
         }
     }
+}
+
+private object QuestionDiff : DiffUtil.ItemCallback<Question>() {
+    override fun areItemsTheSame(a: Question, b: Question) = a.id == b.id
+    override fun areContentsTheSame(a: Question, b: Question) = a == b
 }

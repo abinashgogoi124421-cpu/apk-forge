@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Android 15 forces edge-to-edge for apps targeting API 35. These screens
+      draw their own app bars and expect the system bars to be laid out the
+      classic way, so opt out explicitly.
+    -->
+    <style name="Theme.QuizForge" parent="Base.Theme.QuizForge">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

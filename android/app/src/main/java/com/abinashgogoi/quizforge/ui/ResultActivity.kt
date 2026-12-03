@@ -93,12 +93,7 @@ class ResultActivity : AppCompatActivity() {
 }
 
 class ReviewAdapter(private val items: List<AttemptAnswer>) :
-    ListAdapter<AttemptAnswer, ReviewAdapter.Holder>(Diff) {
-
-    object Diff : DiffUtil.ItemCallback<AttemptAnswer>() {
-        override fun areItemsTheSame(a: AttemptAnswer, b: AttemptAnswer) = a.id == b.id
-        override fun areContentsTheSame(a: AttemptAnswer, b: AttemptAnswer) = a == b
-    }
+    ListAdapter<AttemptAnswer, ReviewAdapter.Holder>(ReviewDiff) {
 
     class Holder(val binding: ItemReviewBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -125,4 +120,9 @@ class ReviewAdapter(private val items: List<AttemptAnswer>) :
     init {
         submitList(items)
     }
+}
+
+private object ReviewDiff : DiffUtil.ItemCallback<AttemptAnswer>() {
+    override fun areItemsTheSame(a: AttemptAnswer, b: AttemptAnswer) = a.id == b.id
+    override fun areContentsTheSame(a: AttemptAnswer, b: AttemptAnswer) = a == b
 }

@@ -199,12 +199,7 @@ class DeckAdapter(
     private val onOpen: (DeckSummary) -> Unit,
     private val onRename: (DeckSummary) -> Unit,
     private val onDelete: (DeckSummary) -> Unit
-) : ListAdapter<DeckSummary, DeckAdapter.Holder>(Diff) {
-
-    object Diff : DiffUtil.ItemCallback<DeckSummary>() {
-        override fun areItemsTheSame(a: DeckSummary, b: DeckSummary) = a.id == b.id
-        override fun areContentsTheSame(a: DeckSummary, b: DeckSummary) = a == b
-    }
+) : ListAdapter<DeckSummary, DeckAdapter.Holder>(DeckDiff) {
 
     inner class Holder(val binding: ItemDeckBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -240,4 +235,9 @@ class DeckAdapter(
             }.show()
         }
     }
+}
+
+private object DeckDiff : DiffUtil.ItemCallback<DeckSummary>() {
+    override fun areItemsTheSame(a: DeckSummary, b: DeckSummary) = a.id == b.id
+    override fun areContentsTheSame(a: DeckSummary, b: DeckSummary) = a == b
 }

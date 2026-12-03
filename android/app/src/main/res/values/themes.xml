@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.QuizForge" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.QuizForge" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_container</item>
@@ -18,6 +18,8 @@
         <item name="android:navigationBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <style name="Theme.QuizForge" parent="Base.Theme.QuizForge" />
 
     <style name="Widget.QuizForge.Toolbar" parent="">
         <item name="android:background">@color/surface</item>
